@@ -99,7 +99,7 @@ namespace ICT_eindproject_WPF_applicatie
                 AppendLog($"Kon niet verbinden: {ex.Message}");
             }
         }
-
+        //gemaakt door AI
         private void DisconnectButton_Click(object sender, RoutedEventArgs e)
         {
             CloseSerialConnection();
@@ -144,7 +144,7 @@ namespace ICT_eindproject_WPF_applicatie
                 AppendLog($"Fout bij verzenden ({command}): {ex.Message}");
             }
         }
-
+        //gemaakt door AI
         private void SerialPort_DataReceived(object sender, SerialDataReceivedEventArgs e)
         {
             try
@@ -160,7 +160,7 @@ namespace ICT_eindproject_WPF_applicatie
                 Dispatcher.Invoke(() => AppendLog($"Leesfout op seriële poort: {ex.Message}"));
             }
         }
-
+        //hier is geholpen door AI
         private void ProcessIncomingMessage(string message)
         {
             AppendLog($"Ontvangen: {message}");
