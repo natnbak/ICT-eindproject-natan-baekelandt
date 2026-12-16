@@ -62,10 +62,10 @@
         </Grid>
 
         <!--  Samenvatting & opslaan -->
-        <GroupBox Grid.Row="3" Header="Statistiek en export" Padding="10">
+        <GroupBox Grid.Row="3" Header="Statistiek" Padding="10">
             <DockPanel LastChildFill="False">
                 <TextBlock x:Name="StatsText" Text="Laatste tijd: - ms | Gemiddelde: - ms | Beste: - ms" VerticalAlignment="Center" DockPanel.Dock="Left"/>
-                <Button x:Name="SaveCsvButton" Content="CSV opslaan" Width="110" DockPanel.Dock="Right" Click="SaveCsvButton_Click"/>
+              
             </DockPanel>
         </GroupBox>
     </Grid>

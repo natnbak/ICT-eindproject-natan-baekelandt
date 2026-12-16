@@ -22,7 +22,6 @@ namespace ICT_eindproject_WPF_applicatie
         private const string CommandTest = "TEST";
         private const string CommandCheck = "CHECK";
         private const string CommandReset = "RESET";
-        private const string ResultsRelativeFileName = "reactietijden_log.csv";
 
         private readonly SerialPort _serialPort = new SerialPort();
         private readonly List<ReactionMeasurement> _measurements = new List<ReactionMeasurement>();
@@ -260,34 +259,7 @@ namespace ICT_eindproject_WPF_applicatie
             StatsText.Text = $"Laatste tijd: {latest} ms | Gemiddelde: {average:F1} ms | Beste: {best} ms";
         }
 
-        private void SaveCsvButton_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {  //deze string is aangepast door AI
-                string fullPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ResultsRelativeFileName);
-                bool writeHeader = !File.Exists(fullPath);
-
-                using (var writer = new StreamWriter(fullPath, append: true))
-                {
-                    if (writeHeader)
-                    {
-                        writer.WriteLine("Poging;Tijdstip;Reactietijd_ms;Categorie;ValseStart");
-                    }
-
-                    foreach (ReactionMeasurement item in _measurements)
-                    {
-                        writer.WriteLine(item.ToCsvLine());
-                    }
-                }
-
-                AppendLog($"Resultaten opgeslagen naar {ResultsRelativeFileName}.");
-            }
-            catch (Exception ex)
-            {
-                AppendLog($"Fout bij opslaan van CSV: {ex.Message}");
-            }
-        }
-
+        
         private void ResetLightsVisual()
         {
             foreach (Ellipse light in _startLights)
