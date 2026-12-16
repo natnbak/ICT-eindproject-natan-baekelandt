@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.vs/
+**/Objects/
+**/Listings/
+**/DebugConfig/
+*.uvguix.*
+*.uvoptx

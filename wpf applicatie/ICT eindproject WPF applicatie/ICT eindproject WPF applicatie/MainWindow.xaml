@@ -1,0 +1,72 @@
+﻿<Window x:Class="ICT_eindproject_WPF_applicatie.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ICT_eindproject_WPF_applicatie"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Seriële verbinding (gemaakt door AI) --> 
+        <GroupBox Grid.Row="0" Header="Seriële verbinding (USART2)" Padding="10" Margin="0,0,0,10">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Text="COM-poort:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="ComPortComboBox" Width="120" Margin="0,0,8,0"/>
+                <Button x:Name="RefreshPortsButton" Content="Vernieuw" Width="80" Margin="0,0,12,0" Click="RefreshPortsButton_Click"/>
+                <Button x:Name="ConnectButton" Content="Verbinden" Width="100" Margin="0,0,8,0" Click="ConnectButton_Click"/>
+                <Button x:Name="DisconnectButton" Content="Verbreken" Width="100" Margin="0,0,16,0" IsEnabled="False" Click="DisconnectButton_Click"/>
+                <TextBlock x:Name="ConnectionStatusText" Text="Status: Niet verbonden" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            </WrapPanel>
+        </GroupBox>
+
+        <!-- Besturing & Startlichten -->
+        <GroupBox Grid.Row="1" Header="Besturing en startlichten" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+                <WrapPanel Margin="0,0,0,10">
+                    <Button x:Name="StartTestButton" Content="Start meting (TEST)" Width="140" Height="32" Margin="0,0,8,0" IsEnabled="False" Click="StartTestButton_Click"/>
+                    <Button x:Name="CheckLedsButton" Content="LED &amp; knop check (CHECK)" Width="170" Height="32" Margin="0,0,8,0" IsEnabled="False" Click="CheckLedsButton_Click"/>
+                    <Button x:Name="ResetButton" Content="Reset (RESET)" Width="110" Height="32" Margin="0,0,16,0" IsEnabled="False" Click="ResetButton_Click"/>
+                    <TextBlock x:Name="LiveStateText" Text="Toestand: Wachten op verbinding" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                </WrapPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Ellipse x:Name="Light1" Width="28" Height="28" Fill="#444444" Stroke="#222222" Margin="6,0"/>
+                    <Ellipse x:Name="Light2" Width="28" Height="28" Fill="#444444" Stroke="#222222" Margin="6,0"/>
+                    <Ellipse x:Name="Light3" Width="28" Height="28" Fill="#444444" Stroke="#222222" Margin="6,0"/>
+                    <Ellipse x:Name="Light4" Width="28" Height="28" Fill="#444444" Stroke="#222222" Margin="6,0"/>
+                    <Ellipse x:Name="Light5" Width="28" Height="28" Fill="#444444" Stroke="#222222" Margin="6,0"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+        <!--  Resultaten (deels door AI) -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0" Header="Gemeten resultaten" Padding="8" Margin="0,0,6,0">
+                <ListBox x:Name="ResultsListBox"/>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1" Header="Seriële berichten (9600 baud)" Padding="8" Margin="6,0,0,0">
+                <TextBox x:Name="SerialLogTextBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+            </GroupBox>
+        </Grid>
+
+        <!--  Samenvatting & opslaan -->
+        <GroupBox Grid.Row="3" Header="Statistiek en export" Padding="10">
+            <DockPanel LastChildFill="False">
+                <TextBlock x:Name="StatsText" Text="Laatste tijd: - ms | Gemiddelde: - ms | Beste: - ms" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                <Button x:Name="SaveCsvButton" Content="CSV opslaan" Width="110" DockPanel.Dock="Right" Click="SaveCsvButton_Click"/>
+            </DockPanel>
+        </GroupBox>
+    </Grid>
+</Window>
